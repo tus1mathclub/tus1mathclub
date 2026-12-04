@@ -1,62 +1,10 @@
-<!DOCTYPE html>
-<html lang = "ja">
-    <meta charset="utf-8">
-    <title>東京理科大学 神楽坂 数学研究部</title>
-    <meta name="description" content="東京理科大学 神楽坂 1部数学研究部の公式Webページです。" >
-    <meta name="keywords" content="東京理科大学, 理科大, tus, 数学研究部, 数研, 部活, サークル" >
-    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
-    <link href="style.css" rel="stylesheet" type="text/css" media="all">
-</html>
+---
+layout: default
+title: よくある質問
+---
+<h1>よくある質問</h1>
 
-<body>
-    <header>
-        <div class="main-menu">
-            <div class="logo">
-                <div class="TUSkagura">東京理科大学 神楽坂</div>
-                <div class="suuken">数学研究部</div>
-                <a href="index.html" class="logo_a"></a>
-            </div>
-
-            <nav class="pc-menu">
-                <ul>
-                    <li><a href="schedule.html">スケジュール</a></li>
-                    <li><a href="seminar.html">ゼミ一覧</a></li>
-                    <li><a href="faq.html">よくある質問</a></li>
-                    <li><a href="contact.html">お問い合わせ</a></li>
-                </ul>
-            </nav>
-
-            <div class="sp-menu">
-                <input type="checkbox" id="menu-btn-check">
-                <label for="menu-btn-check" class="menu-btn"><span></span></label>
-            
-                <div class="menu-content">
-                    <ul>
-                        <li><a href="schedule.html">スケジュール</a></li>
-                        <li><a href="seminar.html">ゼミ一覧</a></li>
-                        <li><a href="faq.html">よくある質問</a></li>
-                        <li><a href="contact.html">お問い合わせ</a></li>
-                    </ul>
-                </div>
-            
-            </div>
-
-        </div>
-    </header>
-    <div class="content">
-        <h1>よくある質問</h1>
-            <h2>Ⅱ部数学研究部とは別物ですか？</h2>
-                <p>Ⅱ部数学研究部は廃部となりました。Ⅰ部数研では理学部第二部の学生も募集しています。</p>
-            <h2>部費は必要ですか？</h2>
-                <p>部費は無料です。ゼミで使用する教科書代や合宿等のイベント参加費用のみ自己負担になります。</p>
-            <h2>数学が苦手でも大丈夫ですか？</h2>
-                <p>そのための数研です。</p>
-            <h2>数学科以外の学科でも大丈夫ですか？</h2>
-                <p>2023年度の部長は物理学科でしたので全く問題ありません。他にも応用数学科の学生が在籍しています。</p>
-            <h2>ゼミの予習にはどれくらい時間がかかりますか？</h2>
-                <p>1つのセミナーにつき最低でも20時間程度の予習が必要です。</p>
-            <h2>数学が好きなひとばかりですか？</h2>
-                <p>「3度の飯より数学」という人も多いですが、皆がそうというわけではありません。</p>
-    </div>
-
-</body>
+{% for item in site.data.faq %}
+<h2>{{ item.q }}</h2>
+<p>{{ item.a }}</p>
+{% endfor %}

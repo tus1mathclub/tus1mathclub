@@ -1,58 +1,14 @@
-<!DOCTYPE html>
-<html lang = "ja">
-    <meta charset="utf-8">
-    <title>東京理科大学 神楽坂 数学研究部</title>
-    <meta name="description" content="東京理科大学 神楽坂 1部数学研究部の公式Webページです。" >
-    <meta name="keywords" content="東京理科大学, 理科大, tus, 数学研究部, 数研, 部活, サークル" >
-    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no">
-    <link href="style.css" rel="stylesheet" type="text/css" media="all">
-</html>
+---
+layout: default
+title: スケジュール
+---
+<h1>1年間のスケジュール</h1>
 
-<body>
-    <header>
-        <div class="main-menu">
-            <div class="logo">
-                <div class="TUSkagura">東京理科大学 神楽坂</div>
-                <div class="suuken">数学研究部</div>
-                <a href="index.html" class="logo_a"></a>
-            </div>
-
-            <nav class="pc-menu">
-                <ul>
-                    <li><a href="schedule.html">スケジュール</a></li>
-                    <li><a href="seminar.html">ゼミ一覧</a></li>
-                    <li><a href="faq.html">よくある質問</a></li>
-                    <li><a href="contact.html">お問い合わせ</a></li>
-                </ul>
-            </nav>
-
-            <div class="sp-menu">
-                <input type="checkbox" id="menu-btn-check">
-                <label for="menu-btn-check" class="menu-btn"><span></span></label>
-            
-                <div class="menu-content">
-                    <ul>
-                        <li><a href="schedule.html">スケジュール</a></li>
-                        <li><a href="seminar.html">ゼミ一覧</a></li>
-                        <li><a href="faq.html">よくある質問</a></li>
-                        <li><a href="contact.html">お問い合わせ</a></li>
-                    </ul>
-                </div>
-            
-            </div>
-
-        </div>
-    </header>
-    <div class="content">
-        <h1>1年間のスケジュール</h1>
-            <h2>4月</h2>
-                <p>　新歓にて新入部員を募集します。</p>
-            <h2>5月</h2>
-                <p>　新入生ゼミが始まります。新入生は「集合論」から学んでいきます。</p>
-            <h2>8月</h2>
-                <p>　夏休みに合宿を実施する予定です。</p>
-            <h2>11月</h2>
-                <p>　2024年度は理大祭への出展も検討しています。</p>
-    </div>
-
-</body>
+<table>
+  {% for item in site.data.schedule %}
+  <tr>
+    <th>{{ item.month }}</th>
+    <td>{{ item.text }}</td>
+  </tr>
+  {% endfor %}
+</table>
