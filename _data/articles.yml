@@ -1,9 +1,0 @@
-# 数研ノート（articles.html に表示）
-# PDFは articles/ フォルダに置き、下の形式で1ブロック追加してください。
-# 新しい記事ほど上に書いてください。
-#
-# - title: 記事のタイトル
-#   author: 著者名（ペンネーム可）
-#   date: 2026-12-01
-#   file: articles/ファイル名.pdf
-#   summary: 1〜2文の紹介
