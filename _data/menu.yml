@@ -1,0 +1,14 @@
+# サイドバー（スマホではハンバーガーメニュー）に並ぶ項目
+# 上から順に表示されます
+- title: ホーム
+  url: /
+- title: スケジュール
+  url: /schedule.html
+- title: ゼミ一覧
+  url: /seminar.html
+- title: 数研ノート
+  url: /articles.html
+- title: よくある質問
+  url: /faq.html
+- title: お問い合わせ
+  url: /contact.html

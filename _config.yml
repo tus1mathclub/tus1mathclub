@@ -1,0 +1,15 @@
+# サイト全体の設定
+title: 東京理科大学 神楽坂 数学研究部
+description: 東京理科大学 神楽坂 Ⅰ部数学研究部の公式Webページです。
+keywords: 東京理科大学, 理科大, tus, 数学研究部, 数研, 部活, サークル
+lang: ja
+
+url: "https://tus1mathclub.github.io"
+baseurl: "/tus1mathclub"
+
+# 連絡先（ページ下部・お問い合わせで使用）
+x_account: tus1suken
+email: tus1mathclub@gmail.com
+
+exclude:
+  - README.md

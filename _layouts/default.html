@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <meta name="keywords" content="{{ site.keywords }}">
+  <meta name="google-site-verification" content="Ab7Ku5pUHj4S_05tbkgmmrMrydwylN7Ez7-f0J2HQO8">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <input type="checkbox" id="nav-toggle" class="nav-toggle">
+
+  <header class="topbar">
+    <a class="logo" href="{{ '/' | relative_url }}">
+      <span class="logo-sub">東京理科大学 神楽坂</span>
+      <span class="logo-main">数学研究部</span>
+    </a>
+    <label for="nav-toggle" class="nav-button" aria-label="メニュー"><span></span></label>
+  </header>
+
+  <nav class="sidebar" aria-label="メニュー">
+    <a class="logo logo-side" href="{{ '/' | relative_url }}">
+      <span class="logo-sub">東京理科大学 神楽坂</span>
+      <span class="logo-main">数学研究部</span>
+    </a>
+    <ul>
+      {% for item in site.data.menu %}
+      <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} class="current"{% endif %}>{{ item.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+
+  <main class="main">
+    {{ content }}
+  </main>
+
+  <footer class="footer">
+    東京理科大学 神楽坂 Ⅰ部数学研究部
+  </footer>
+</body>
+</html>

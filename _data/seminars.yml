@@ -1,0 +1,44 @@
+# ゼミ一覧（seminar.html に表示）
+# 新しいゼミは、下の形式で1ブロック追加してください。使わない項目は空欄のままでOKです。
+#
+# - name: 〇〇ゼミ
+#   textbook: 著者「書名」(出版社)
+#   place: 教室
+#   frequency: 週1回
+#   goal: ○○を理解する
+#   note:
+
+- name: 新入生ゼミ
+  textbook: 斎藤 毅「集合と位相」(東京大学出版会) など
+  place: 教室
+  frequency: 週1回
+  goal: 集合論の基礎を理解する
+  note:
+
+- name: 群論ゼミ
+  textbook: 小林 正典「線形代数と正多面体」(朝倉書店)
+  place: 教室
+  frequency: 週1回
+  goal: 群論を理解する
+  note:
+
+- name: 代数ゼミ
+  textbook: 桂 利行「代数学Ⅱ」(東京大学出版会)・桂 利行「代数学Ⅲ」(東京大学出版会)
+  place: 教室
+  frequency: 週2回
+  goal: 加群の理論およびGalois理論を理解する
+  note:
+
+- name: 整数論ゼミ
+  textbook: J.Neukirch「Algebra Number Theory」(Springer)
+  place: 教室
+  frequency: 週1回
+  goal: 類体論を理解する
+  note:
+
+- name: 代数幾何学ゼミ
+  textbook: Robin Hartshorne「Algebraic Geometry」(Springer)
+  place: 教室
+  frequency: 週1回
+  goal: スキーム論を理解し演習問題を解く
+  note:

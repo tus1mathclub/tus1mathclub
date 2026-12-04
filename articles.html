@@ -1,0 +1,18 @@
+---
+layout: default
+title: 数研ノート
+---
+<h1>数研ノート</h1>
+<p>部員が書いた数学の記事（PDF）です。誤植・誤りのご指摘は<a href="{{ '/contact.html' | relative_url }}">お問い合わせ</a>までお願いします。</p>
+
+<ul class="articles">
+  {% for a in site.data.articles %}
+  <li>
+    <a href="{{ a.file | prepend: '/' | relative_url }}" target="_blank" rel="noopener">{{ a.title }}</a>
+    <span class="meta">{{ a.author }}（{{ a.date }}）</span>
+    {% if a.summary %}<br><span class="summary">{{ a.summary }}</span>{% endif %}
+  </li>
+  {% else %}
+  <li>まだ記事はありません。</li>
+  {% endfor %}
+</ul>
