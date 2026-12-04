@@ -14,14 +14,14 @@ GitHub Pages（`main` ブランチの `/(root)`）で公開しています。Jek
 | `_data/schedule.yml` | スケジュール |
 | `_data/seminars.yml` | ゼミ一覧 |
 | `_data/faq.yml` | よくある質問 |
-| `_data/articles.yml` | 数研ノート（部員の記事）の一覧 |
-| `articles/` | 数研ノートのPDF |
 | `assets/css/style.css` | スタイル |
 | `*.html` | 各ページの本文 |
 | `ridaisai/` | 理大祭の資料 |
 | `googlee6c318e547406c70.html` | Google Search Console の所有権確認用（削除しないこと） |
 
 ページの文章やゼミ・FAQなどの項目は、基本的に `_data/` のファイルを編集すれば反映されます。
+
+数研ノートの記事（PDF）と一覧は別リポジトリ [tus1mathclub/articles](https://github.com/tus1mathclub/articles) で管理しており、`articles.html` が `/articles/articles.json` を読み込んで表示します。
 
 ## 管理
 

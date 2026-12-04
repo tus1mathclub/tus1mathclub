@@ -5,14 +5,62 @@ title: 数研ノート
 <h1>数研ノート</h1>
 <p>部員が書いた数学の記事（PDF）です。誤植・誤りのご指摘は<a href="{{ '/contact.html' | relative_url }}">お問い合わせ</a>までお願いします。</p>
 
-<ul class="articles">
-  {% for a in site.data.articles %}
-  <li>
-    <a href="{{ a.file | prepend: '/' | relative_url }}" target="_blank" rel="noopener">{{ a.title }}</a>
-    <span class="meta">{{ a.author }}（{{ a.date }}）</span>
-    {% if a.summary %}<br><span class="summary">{{ a.summary }}</span>{% endif %}
-  </li>
-  {% else %}
-  <li>まだ記事はありません。</li>
-  {% endfor %}
+<ul class="articles" id="articles">
+  <li>読み込み中…</li>
 </ul>
+
+<script>
+  // 記事の一覧は別リポジトリ（tus1mathclub/articles）の articles.json から読み込む
+  (function () {
+    var base = "/articles/";
+    var list = document.getElementById("articles");
+
+    function show(message) {
+      list.innerHTML = "";
+      var li = document.createElement("li");
+      li.textContent = message;
+      list.appendChild(li);
+    }
+
+    fetch(base + "articles.json", { cache: "no-cache" })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.status);
+        return res.json();
+      })
+      .then(function (items) {
+        if (!Array.isArray(items) || items.length === 0) {
+          show("まだ記事はありません。");
+          return;
+        }
+        items.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
+        list.innerHTML = "";
+        items.forEach(function (a) {
+          var li = document.createElement("li");
+
+          var link = document.createElement("a");
+          link.href = base + a.file;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.textContent = a.title;
+          li.appendChild(link);
+
+          var meta = document.createElement("span");
+          meta.className = "meta";
+          meta.textContent = a.author + "（" + a.date + "）";
+          li.appendChild(meta);
+
+          if (a.summary) {
+            li.appendChild(document.createElement("br"));
+            var summary = document.createElement("span");
+            summary.className = "summary";
+            summary.textContent = a.summary;
+            li.appendChild(summary);
+          }
+          list.appendChild(li);
+        });
+      })
+      .catch(function () {
+        show("記事の一覧を読み込めませんでした。時間をおいて再度お試しください。");
+      });
+  })();
+</script>
