@@ -20,6 +20,7 @@ title: 数研ノート
   // 記事の一覧は別リポジトリ（tus1mathclub/articles）の articles.json から読み込む
   (function () {
     var base = "/articles/";
+    var viewer = base + "pdfjs/web/viewer.html";
     var list = document.getElementById("articles");
     var tagList = document.getElementById("tag-list");
     var search = document.getElementById("article-search");
@@ -101,8 +102,9 @@ title: 数研ノート
       hits.forEach(function (a) {
         var li = document.createElement("li");
 
+        // PDF.js のビューワーで開く（スマホでも読みやすい）
         var link = document.createElement("a");
-        link.href = base + a.file;
+        link.href = viewer + "?file=" + encodeURIComponent(base + a.file);
         link.target = "_blank";
         link.rel = "noopener";
         link.textContent = a.title;
@@ -112,6 +114,13 @@ title: 数研ノート
         meta.className = "meta";
         meta.textContent = a.author + "（" + a.date + "）";
         li.appendChild(meta);
+
+        var download = document.createElement("a");
+        download.className = "download";
+        download.href = base + a.file;
+        download.setAttribute("download", "");
+        download.textContent = "PDFをダウンロード";
+        li.appendChild(download);
 
         if (a.summary) {
           var summary = document.createElement("div");
