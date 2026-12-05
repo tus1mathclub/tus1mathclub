@@ -115,8 +115,33 @@ th {
 }
 
 /* 数研ノート */
+.article-filter { margin: 20px 0 8px; }
+.article-filter input {
+  width: 100%;
+  max-width: 420px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 15px;
+  border: 1px solid #999;
+}
+.tag-list { margin-top: 10px; }
+.tag {
+  margin: 0 6px 6px 0;
+  padding: 2px 10px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid #999;
+  cursor: pointer;
+}
+.tag:hover { background: var(--header-bg); }
+.tag.selected { background: lightblue; border-color: #6aa9bd; }
+.tag.small { font-size: 12px; padding: 0 6px; margin: 4px 4px 0 0; }
+.article-count { font-size: 14px; color: #666; margin-bottom: 6px; }
+
 .articles { padding-left: 1.4em; }
-.articles li { margin-bottom: 10px; }
+.articles li { margin-bottom: 14px; }
 .articles .meta { font-size: 14px; color: #666; margin-left: 6px; }
 .articles .summary { font-size: 14px; color: #444; }
 
