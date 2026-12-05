@@ -5,6 +5,13 @@ title: 数研ノート
 <h1>数研ノート</h1>
 <p>部員が書いた数学の記事（PDF）です。誤植・誤りのご指摘は<a href="{{ '/contact.html' | relative_url }}">お問い合わせ</a>までお願いします。</p>
 
+<div class="article-filter">
+  <input type="search" id="article-search" placeholder="タイトル・著者・内容で検索" aria-label="記事を検索">
+  <div class="tag-list" id="tag-list"></div>
+</div>
+
+<p class="article-count" id="article-count"></p>
+
 <ul class="articles" id="articles">
   <li>読み込み中…</li>
 </ul>
@@ -14,6 +21,17 @@ title: 数研ノート
   (function () {
     var base = "/articles/";
     var list = document.getElementById("articles");
+    var tagList = document.getElementById("tag-list");
+    var search = document.getElementById("article-search");
+    var count = document.getElementById("article-count");
+
+    var articles = [];
+    var currentTag = "";
+
+    // 全角・半角や大文字・小文字の違いを無視して比べる
+    function normalize(s) {
+      return String(s || "").normalize("NFKC").toLowerCase();
+    }
 
     function show(message) {
       list.innerHTML = "";
@@ -22,6 +40,107 @@ title: 数研ノート
       list.appendChild(li);
     }
 
+    // URL の #tag=〇〇 から選択中のタグを読む（リンクで共有できるように）
+    function readHash() {
+      var m = location.hash.match(/^#tag=(.+)$/);
+      currentTag = m ? decodeURIComponent(m[1]) : "";
+    }
+
+    function selectTag(tag) {
+      if (tag) {
+        history.replaceState(null, "", "#tag=" + encodeURIComponent(tag));
+      } else {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+      currentTag = tag;
+      render();
+    }
+
+    function tagButton(label, tag, n) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "tag" + (tag === currentTag ? " selected" : "");
+      b.textContent = n === undefined ? label : label + " (" + n + ")";
+      b.addEventListener("click", function () { selectTag(tag === currentTag ? "" : tag); });
+      return b;
+    }
+
+    function renderTags() {
+      var counts = {};
+      articles.forEach(function (a) {
+        (a.tags || []).forEach(function (t) { counts[t] = (counts[t] || 0) + 1; });
+      });
+      var tags = Object.keys(counts).sort(function (x, y) {
+        return counts[y] - counts[x] || x.localeCompare(y, "ja");
+      });
+      tagList.innerHTML = "";
+      if (tags.length === 0) return;
+      tagList.appendChild(tagButton("すべて", "", undefined));
+      tags.forEach(function (t) { tagList.appendChild(tagButton(t, t, counts[t])); });
+    }
+
+    function render() {
+      renderTags();
+      var q = normalize(search.value).trim();
+      var words = q ? q.split(/\s+/) : [];
+
+      var hits = articles.filter(function (a) {
+        if (currentTag && (a.tags || []).indexOf(currentTag) === -1) return false;
+        var text = normalize([a.title, a.author, a.summary, (a.tags || []).join(" ")].join(" "));
+        return words.every(function (w) { return text.indexOf(w) !== -1; });
+      });
+
+      count.textContent = (currentTag || q) ? hits.length + "件の記事" : "全" + articles.length + "件";
+
+      if (hits.length === 0) {
+        show("条件に合う記事はありません。");
+        return;
+      }
+
+      list.innerHTML = "";
+      hits.forEach(function (a) {
+        var li = document.createElement("li");
+
+        var link = document.createElement("a");
+        link.href = base + a.file;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = a.title;
+        li.appendChild(link);
+
+        var meta = document.createElement("span");
+        meta.className = "meta";
+        meta.textContent = a.author + "（" + a.date + "）";
+        li.appendChild(meta);
+
+        if (a.summary) {
+          var summary = document.createElement("div");
+          summary.className = "summary";
+          summary.textContent = a.summary;
+          li.appendChild(summary);
+        }
+
+        if (a.tags && a.tags.length) {
+          var tags = document.createElement("div");
+          tags.className = "article-tags";
+          a.tags.forEach(function (t) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "tag small" + (t === currentTag ? " selected" : "");
+            b.textContent = t;
+            b.addEventListener("click", function () { selectTag(t); window.scrollTo(0, 0); });
+            tags.appendChild(b);
+          });
+          li.appendChild(tags);
+        }
+
+        list.appendChild(li);
+      });
+    }
+
+    search.addEventListener("input", render);
+    window.addEventListener("hashchange", function () { readHash(); render(); });
+
     fetch(base + "articles.json", { cache: "no-cache" })
       .then(function (res) {
         if (!res.ok) throw new Error(res.status);
@@ -29,37 +148,18 @@ title: 数研ノート
       })
       .then(function (items) {
         if (!Array.isArray(items) || items.length === 0) {
+          document.querySelector(".article-filter").style.display = "none";
           show("まだ記事はありません。");
           return;
         }
-        items.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)); });
-        list.innerHTML = "";
-        items.forEach(function (a) {
-          var li = document.createElement("li");
-
-          var link = document.createElement("a");
-          link.href = base + a.file;
-          link.target = "_blank";
-          link.rel = "noopener";
-          link.textContent = a.title;
-          li.appendChild(link);
-
-          var meta = document.createElement("span");
-          meta.className = "meta";
-          meta.textContent = a.author + "（" + a.date + "）";
-          li.appendChild(meta);
-
-          if (a.summary) {
-            li.appendChild(document.createElement("br"));
-            var summary = document.createElement("span");
-            summary.className = "summary";
-            summary.textContent = a.summary;
-            li.appendChild(summary);
-          }
-          list.appendChild(li);
+        articles = items.slice().sort(function (a, b) {
+          return String(b.date).localeCompare(String(a.date));
         });
+        readHash();
+        render();
       })
       .catch(function () {
+        document.querySelector(".article-filter").style.display = "none";
         show("記事の一覧を読み込めませんでした。時間をおいて再度お試しください。");
       });
   })();
