@@ -143,6 +143,7 @@ th {
 .articles { padding-left: 1.4em; }
 .articles li { margin-bottom: 14px; }
 .articles .meta { font-size: 14px; color: #666; margin-left: 6px; }
+.articles .download { font-size: 13px; margin-left: 10px; }
 .articles .summary { font-size: 14px; color: #444; }
 
 /* フッター */
